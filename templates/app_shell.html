@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Inter School | {{ page_title }}{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+{% endblock %}
+
+{% block body %}
+<div class="app-shell" data-page="{{ active_page }}">
+    <aside class="app-sidebar glass-card" id="appSidebar"></aside>
+    <div class="app-frame">
+        <header class="app-topbar glass-card" id="appTopbar"></header>
+        <main class="app-main" id="appMain">
+            <section class="page-skeleton">
+                <div class="skeleton-line skeleton-line--lg"></div>
+                <div class="skeleton-grid">
+                    <article class="skeleton-card"></article>
+                    <article class="skeleton-card"></article>
+                    <article class="skeleton-card"></article>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="toast-root" id="toastRoot"></div>
+
+<script>
+    window.__INTER_SCHOOL__ = {{ bootstrap | tojson }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

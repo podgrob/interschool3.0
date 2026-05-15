@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Inter School | Вход и регистрация{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+<main class="auth-layout">
+    <section class="auth-hero glass-card">
+        <div class="auth-hero__eyebrow">Social learning workspace</div>
+        <h1>Inter School</h1>
+        <p class="auth-copy">
+            Светлая mini-edtech платформа с курсами, community-лентой, геймификацией, аналитикой и отдельными сценариями для студентов и преподавателей.
+        </p>
+
+        <div class="hero-stat-grid">
+            <article class="hero-stat">
+                <span>Tracks</span>
+                <strong>4 premium курса</strong>
+                <p>Дизайн, аналитика, публичная подача и product focus в одном аккуратном ecosystem.</p>
+            </article>
+            <article class="hero-stat">
+                <span>Community</span>
+                <strong>Живая лента</strong>
+                <p>Посты, likes, комментарии, опросы и быстрая обратная связь внутри продукта.</p>
+            </article>
+            <article class="hero-stat">
+                <span>Gamification</span>
+                <strong>XP, rewards, wheel</strong>
+                <p>Стрики, достижения, промо-кампании и мотивирующие сценарии без визуального перегруза.</p>
+            </article>
+        </div>
+
+        <div class="hero-floaters">
+            <article class="floater-card">
+                <span>Live metric</span>
+                <strong>+18% growth</strong>
+                <p>Платформа ощущается как реальный SaaS-продукт, а не учебный шаблон.</p>
+            </article>
+            <article class="floater-card floater-card--soft">
+                <span>Design note</span>
+                <strong>Light glass UI</strong>
+                <p>Много воздуха, pastel gradients, мягкие тени и polished motion.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="auth-card glass-card" id="authRoot" data-active-tab="{{ active_tab }}">
+        <div class="auth-card__top">
+            <p class="section-tag">Welcome back</p>
+            <h2>Откройте свой learning workspace</h2>
+            <p class="section-copy">
+                Можно зайти в демо-аккаунт или создать новый профиль преподавателя либо студента.
+            </p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Формы авторизации">
+            <a class="auth-tab {% if active_tab == 'login' %}is-active{% endif %}" href="{{ url_for('pages.login') }}" data-auth-tab-link="login">Вход</a>
+            <a class="auth-tab {% if active_tab == 'register' %}is-active{% endif %}" href="{{ url_for('pages.register') }}" data-auth-tab-link="register">Регистрация</a>
+        </div>
+
+        <section class="auth-panel {% if active_tab == 'login' %}is-active{% endif %}" data-auth-panel="login">
+            <form id="loginForm" class="stack-form">
+                <label class="field">
+                    <span>Email</span>
+                    <input type="email" name="email" placeholder="you@inter.school" autocomplete="email" required>
+                </label>
+                <label class="field">
+                    <span>Пароль</span>
+                    <input type="password" name="password" placeholder="Минимум 6 символов" autocomplete="current-password" required>
+                </label>
+                <button class="primary-button" type="submit">Войти в платформу</button>
+            </form>
+        </section>
+
+        <section class="auth-panel {% if active_tab == 'register' %}is-active{% endif %}" data-auth-panel="register">
+            <form id="registerForm" class="stack-form">
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Имя</span>
+                        <input type="text" name="name" placeholder="Например, Алина" required>
+                    </label>
+                    <label class="field">
+                        <span>Роль</span>
+                        <select name="role">
+                            <option value="student">Студент</option>
+                            <option value="teacher">Преподаватель</option>
+                        </select>
+                    </label>
+                </div>
+                <label class="field">
+                    <span>Email</span>
+                    <input type="email" name="email" placeholder="you@inter.school" autocomplete="email" required>
+                </label>
+                <label class="field">
+                    <span>Пароль</span>
+                    <input type="password" name="password" placeholder="Минимум 6 символов" autocomplete="new-password" required>
+                </label>
+                <button class="primary-button" type="submit">Создать аккаунт</button>
+            </form>
+        </section>
+
+        <div class="demo-box">
+            <div>
+                <span class="section-tag">Demo access</span>
+                <strong>Посмотреть продукт без настройки</strong>
+            </div>
+            <div class="demo-actions">
+                {% for account in demo_accounts %}
+                <button
+                    class="secondary-button secondary-button--compact"
+                    type="button"
+                    data-demo-email="{{ account.email }}"
+                    data-demo-password="{{ account.password }}"
+                >
+                    {{ account.role }}
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="credential-grid">
+            {% for account in demo_accounts %}
+            <article class="credential-card">
+                <span>{{ account.role }}</span>
+                <strong>{{ account.email }}</strong>
+                <p>{{ account.name }} • пароль <code>{{ account.password }}</code></p>
+            </article>
+            {% endfor %}
+        </div>
+
+        <p class="status-line" id="authStatus">
+            Flask-сервер, SQLite, SQLAlchemy, сессии и готовые API уже встроены в новый проект.
+        </p>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}
